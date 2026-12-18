@@ -13,16 +13,16 @@ This repository holds the MySQL database that records these activities, its logi
 ├── database/
 │   └── CineTrack_Database.sql        Creates the schema, constraints and sample data
 ├── models/
-│   ├── Cine platform_Group 5.mwb     Physical model (MySQL Workbench)
-│   ├── Cinema_ERD_Logical.drawio     Logical model (draw.io)
+│   ├── cine_platform_group5.mwb      Physical model (MySQL Workbench)
+│   ├── cine_platform_group5_logical.drawio   Logical model (draw.io)
 │   └── exports/                      PNG exports of both models
 ├── queries/
-│   ├── Query 1_BASIC.sql
-│   ├── Query 2_BASIC.sql
-│   ├── Query 3_JOIN.sql
-│   ├── Query 4_JOIN.sql
-│   ├── Query 5_AGGREGATE.sql
-│   └── Query 6_AGGREGATE.sql
+│   ├── q1_basic.sql
+│   ├── q2_basic.sql
+│   ├── q3_join.sql
+│   ├── q4_join.sql
+│   ├── q5_aggregate.sql
+│   └── q6_aggregate.sql
 ├── scripts/
 │   ├── q5_revenue_chart.py           Chart of Q5 (monthly revenue and average receipt)
 │   └── q6_paid_visits_chart.py       Chart of Q6 (paid walk-in visits per theater)
@@ -56,11 +56,11 @@ Twelve foreign keys use `ON DELETE RESTRICT`, so subscriptions, payments, ticket
 
 ### Logical model
 
-![Logical model](models/exports/cine_platform_group5_logical%20model.png)
+![Logical model](models/exports/logical_model.png)
 
 ### Physical model
 
-![Physical model](models/exports/cine_platform_group5_physical%20model.png)
+![Physical model](models/exports/physical_model.png)
 
 ## Queries
 

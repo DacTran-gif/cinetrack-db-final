@@ -1,3 +1,19 @@
+"""
+CineTrack v3 | Q6 chart: theaters with at least 2 paid walk-in visits.
+
+Folder layout this script expects (same as the Q5 script):
+    Cine Platform_Group 5/
+    ├── queries/q6_aggregate.sql        (Q6 only; a USE line is fine)
+    ├── scripts/q6_paid_visits_chart.py (this file)
+    └── figures/                         (created automatically for the PNG)
+
+Install once (use the same Python that runs this file):
+    python3 -m pip install sqlalchemy pymysql pandas matplotlib
+
+Run:
+    python3 scripts/q6_paid_visits_chart.py
+The password is asked in the terminal and is never stored in this file.
+"""
 import os
 import sys
 from getpass import getpass
@@ -25,13 +41,13 @@ DB_USER = os.environ.get("CINE_DB_USER") or input("MySQL username: ").strip()
 DB_NAME = os.environ.get("CINE_DB_NAME", "cine_platform_group5")
 
 # ---------------------------------------------------------------------------
-# 1. Find and read Q6 (any file in queries/ whose name starts with "Query 6").
+# 1. Find and read Q6 (any file in queries/ whose name starts with "q6").
 #    The USE line is skipped: DB_NAME already selects the database, and the
 #    driver runs one statement at a time.
 # ---------------------------------------------------------------------------
-matches = sorted(QUERIES_DIR.glob("Query 6*.sql"))
+matches = sorted(QUERIES_DIR.glob("q6*.sql"))
 if not matches:
-    sys.exit(f"No file starting with 'Query 6' and ending in .sql was found in {QUERIES_DIR}")
+    sys.exit(f"No file starting with 'q6' and ending in .sql was found in {QUERIES_DIR}")
 SQL_FILE = matches[0]
 
 sql_lines = SQL_FILE.read_text(encoding="utf-8").splitlines()

@@ -1,3 +1,19 @@
+"""
+CineTrack v3 | Q5 chart: monthly revenue and average receipt, Sep to Nov 2026.
+
+Folder layout this script expects:
+    Cine Platform_Group 5/
+    ├── queries/q5_aggregate.sql        (Q5 only; a USE line is fine)
+    ├── scripts/q5_revenue_chart.py     (this file)
+    └── figures/                         (created automatically for the PNG)
+
+Install once (use the same Python that runs this file):
+    python3 -m pip install sqlalchemy pymysql pandas matplotlib
+
+Run:
+    python3 scripts/q5_revenue_chart.py
+The password is asked in the terminal and is never stored in this file.
+"""
 import os
 import sys
 from getpass import getpass
@@ -15,9 +31,8 @@ from sqlalchemy.exc import SQLAlchemyError
 # 0. Settings
 # ---------------------------------------------------------------------------
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-SQL_FILE = PROJECT_DIR / "queries" / "Query 5_AGGREGATE.sql"
+SQL_FILE = PROJECT_DIR / "queries" / "q5_aggregate.sql"
 OUTPUT_PNG = PROJECT_DIR / "figures" / "q5_revenue_chart.png"
-
 
 DB_HOST = os.environ.get("CINE_DB_HOST") or input("MySQL host (RDS endpoint): ").strip()
 DB_PORT = int(os.environ.get("CINE_DB_PORT", "3306"))
