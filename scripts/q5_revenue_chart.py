@@ -128,7 +128,9 @@ fig = plt.figure(figsize=(13.33, 7.5))   # 16:9, fits a slide
 # ---- Headline -------------------------------------------------------------
 rev_growth = pct_change(df["collected_usd"].iloc[-1], df["collected_usd"].iloc[-2]) if len(df) > 1 else None
 if rev_growth is not None and rev_growth > 0:
-    headline = (f"{last_month} revenue rose {rev_growth:.0f}% as walk-in ticket sales began")
+    prev_month = df["payment_month"].iloc[-2]
+    last_revenue = df["collected_usd"].iloc[-1]
+    headline = (f"{last_month} revenue was USD {last_revenue:,.2f}, up {rev_growth:.0f}% on {prev_month}")
 else:
     headline = f"CineTrack monthly revenue, {first_month} to {last_month}"
 fig.text(0.045, 0.935, headline, fontsize=22, fontweight="bold", color=TEXT, va="top")
