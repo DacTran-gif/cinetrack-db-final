@@ -11,11 +11,12 @@ This repository holds the MySQL database that records these activities, its logi
 ```
 .
 ├── database/
-│   └── CineTrack_Database.sql        Creates the schema, constraints and sample data
+│   ├── CineTrack_Database.sql                Creates the schema, constraints and sample data
+│   └── Validate_audits.sql                   20 data audits that must all return zero
 ├── models/
-│   ├── cine_platform_group5.mwb      Physical model (MySQL Workbench)
+│   ├── cine_platform_group5.mwb              Physical model (MySQL Workbench)
 │   ├── cine_platform_group5_logical.drawio   Logical model (draw.io)
-│   └── exports/                      PNG exports of both models
+│   └── exports/                              PNG exports of both models
 ├── queries/
 │   ├── q1_basic.sql
 │   ├── q2_basic.sql
@@ -24,9 +25,9 @@ This repository holds the MySQL database that records these activities, its logi
 │   ├── q5_aggregate.sql
 │   └── q6_aggregate.sql
 ├── scripts/
-│   ├── q5_revenue_chart.py           Chart of Q5 (monthly revenue and average receipt)
-│   └── q6_paid_visits_chart.py       Chart of Q6 (paid walk-in visits per theater)
-└── figures/                          PNG charts saved by the scripts
+│   ├── q5_revenue_chart.py                   Chart of Q5 (monthly revenue and average receipt)
+│   └── q6_paid_visits_chart.py               Chart of Q6 (paid walk-in visits per theater)
+└── figures/                                  PNG charts saved by the scripts
 ```
 
 ## Database design
@@ -91,9 +92,11 @@ Requirements: MySQL 8.0.16 or later (the script uses CHECK constraints and a fun
 
    Running the script a second time on the same schema fails at the constraint section with a duplicate-constraint error. To rebuild from scratch, remove the two dashes in front of the `DROP SCHEMA` line at the top of the file.
 
-2. Run the queries. Open any file in `queries/` and execute it. If a file has no `USE` line, run `USE cine_platform_group5;` first.
+2. Check the sample data. Open `database/Validate_audits.sql` and run it. It returns one table with 20 audits for rules that constraints cannot enforce, such as overlapping screenings or a visit after the show started. Every `violations` value must be 0.
 
-3. Draw the charts.
+3. Run the queries. Open any file in `queries/` and execute it. If a file has no `USE` line, run `USE cine_platform_group5;` first.
+
+4. Draw the charts.
 
    ```bash
    python3 -m pip install sqlalchemy pymysql pandas matplotlib
